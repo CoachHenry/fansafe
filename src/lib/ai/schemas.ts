@@ -59,10 +59,10 @@ export const fraudAnalysisResponseSchema = z.object({
       z.object({
         original: z.string(),
         translation: z.string(),
-        context: z.string().optional(),
+        context: z.string().default(""),
       })
     )
-    .optional()
+    .default([])
     .describe("Key Korean/Japanese/Chinese terms with translations"),
 
   overallAssessment: z
@@ -96,7 +96,7 @@ export const translationResponseSchema = z.object({
 
   suspiciousElements: z
     .array(z.string())
-    .optional()
+    .default([])
     .describe("Any suspicious elements noticed during translation"),
 
   clarifications: z
@@ -106,7 +106,7 @@ export const translationResponseSchema = z.object({
         clarification: z.string(),
       })
     )
-    .optional()
+    .default([])
     .describe("Phrases that needed special clarification or context"),
 });
 
