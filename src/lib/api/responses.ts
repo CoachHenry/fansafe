@@ -39,14 +39,19 @@ export function errorResponse(
   status: number,
   details?: unknown
 ): Response {
+  const error: { message: string; code: string; details?: unknown } = {
+    message,
+    code,
+  };
+
+  if (details !== undefined) {
+    error.details = details;
+  }
+
   return Response.json(
     {
       success: false,
-      error: {
-        message,
-        code,
-        ...(details && { details }),
-      },
+      error,
     } satisfies ApiResponse<never>,
     { status }
   );
